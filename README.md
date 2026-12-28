@@ -1,5 +1,7 @@
 # memory-sequence-game
 
+<img src=public/demo.png>
+
 Memory game for one to four players on one screen, against people or the computer. A grid holds each number once, face down. Flip 1, then 2, then 3, and so on. One wrong card and they all turn back, and the next player goes. The first to flip every card in order in one turn wins.
 
 ## Run it
