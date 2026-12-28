@@ -15,7 +15,6 @@ Settings, best solo scores and the game in progress are saved in the browser. Pl
 
 ## Code
 
-- `plan.md`: rules and design
 - `src/engine.js`: the rules and computer player, with no React or DOM (`npm test` checks them)
 - `src/App.jsx`: game state, turns and timers
 - `src/Card.jsx`, `Settings.jsx`, `Modal.jsx`: what you see

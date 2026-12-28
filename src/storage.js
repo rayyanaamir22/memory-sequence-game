@@ -1,5 +1,5 @@
 // localStorage can be missing or full; the game should still work without it.
-const PREFIX = 'trash.inorder.';
+const PREFIX = 'memory-sequence-game.inorder.';
 
 export function load(key, fallback) {
   try {

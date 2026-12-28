@@ -133,7 +133,7 @@ export default function App() {
   return (
     <div className="app" data-look={look}>
       <header>
-        <h1>Trash</h1>
+        <h1>Memory Sequence Game</h1>
         <button type="button" onClick={() => setSettings({ ...settings, look: look === 'classic' ? 'numbers' : 'classic' })}>{look === 'classic' ? 'Numbers' : 'Standard'}</button>
         <button type="button" onClick={() => setSettings({ ...settings, sound: !settings.sound })}>Sound {settings.sound ? 'on' : 'off'}</button>
         <button type="button" onClick={() => setModal('settings')}>New game</button>
