@@ -3,7 +3,7 @@ import Modal from './Modal.jsx';
 
 const PRESETS = [[3, 4], [2, 4], [3, 3], [2, 5], [4, 4]];
 
-function Choice({ name, value, options, onChange }) {
+export function Choice({ name, value, options, onChange }) {
   return (
     <div className="choice" role="radiogroup" aria-label={name}>
       {options.map(([v, text]) => (

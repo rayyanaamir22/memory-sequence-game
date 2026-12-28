@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Card, { rankOf } from './Card.jsx';
 import Modal from './Modal.jsx';
-import Settings from './Settings.jsx';
+import Settings, { Choice } from './Settings.jsx';
 import { play } from './sound.js';
 import { load, save } from './storage.js';
 import { aiChoice, canFlip, currentPlayer, endTurn, flip, newGame, nextNumber } from './engine.js';
@@ -134,9 +134,11 @@ export default function App() {
     <div className="app" data-look={look}>
       <header>
         <h1>Memory Sequence Game</h1>
-        <button type="button" onClick={() => setSettings({ ...settings, look: look === 'classic' ? 'numbers' : 'classic' })}>{look === 'classic' ? 'Numbers' : 'Standard'}</button>
-        <button type="button" onClick={() => setSettings({ ...settings, sound: !settings.sound })}>Sound {settings.sound ? 'on' : 'off'}</button>
-        <button type="button" onClick={() => setModal('settings')}>New game</button>
+        <div className="toolbar">
+          <Choice name="Card style" value={look} onChange={(v) => setSettings({ ...settings, look: v })} options={[['classic', 'Standard'], ['numbers', 'Numbers']]} />
+          <button type="button" onClick={() => setSettings({ ...settings, sound: !settings.sound })}>Sound {settings.sound ? 'on' : 'off'}</button>
+          <button type="button" className="primary" onClick={() => setModal('settings')}>New game</button>
+        </div>
       </header>
       <ul className="players">
         {game.players.map((p, i) => (
@@ -146,11 +148,13 @@ export default function App() {
           </li>
         ))}
       </ul>
-      <p className={phase === 'miss' ? 'status wrong' : 'status'} role="status">{statusText(game, look)}</p>
-      <div className="area">
-        {/* keyed so a new deal starts face down instead of turning over and showing its cards */}
-        <Grid key={game.id} game={game} look={look} canPlay={canPlay} onFlip={(i) => canPlay && flipCard(i)} />
-      </div>
+      <main className="board">
+        <p className={phase === 'miss' ? 'status wrong' : 'status'} role="status">{statusText(game, look)}</p>
+        <div className="area">
+          {/* keyed so a new deal starts face down instead of turning over and showing its cards */}
+          <Grid key={game.id} game={game} look={look} canPlay={canPlay} onFlip={(i) => canPlay && flipCard(i)} />
+        </div>
+      </main>
       {modal === 'settings' && <Settings settings={settings} canResume={phase !== 'over'} onStart={start} onClose={() => setModal(null)} />}
       {modal === 'result' && phase === 'over' && <Result game={game} onAgain={playAgain} onSettings={() => setModal('settings')} />}
     </div>
